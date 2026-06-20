@@ -1,4 +1,33 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Secrets
 .env
+.env.local
+.env.*
+
+# Vector database
+chroma_db/
+
+# Uploaded medical documents
+uploads/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Internal project docs
 PHASE_2_DOMAIN_AND_CONCEPTS.md
 PHASE_3_SYSTEM_DESIGN.md
