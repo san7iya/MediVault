@@ -11,7 +11,8 @@ Medi-Vault is a local, single-user retrieval-augmented generation (RAG) system f
 - Orchestration: LangChain.js.
 - Vector store: local ChromaDB persistent directory (`./chroma_db/`).
 - Workflow: upload → OCR → chunking → embedding → Chroma indexing → retrieval → prompt construction → LLM answer.
-- Chunking: RecursiveCharacterTextSplitter (~500 character chunks).
+- Chunking: LangChain RecursiveCharacterTextSplitter (target ~500 character chunks, subject to tuning during implementation).
+- Citation metadata is a first-class requirement and must be preserved throughout ingestion, storage, retrieval, and answer generation.
 - Keep secrets in `.env` and do not hard-code Azure keys.
 - Maintain medical grounding through source metadata and citations.
 
@@ -37,6 +38,7 @@ Medi-Vault is a local, single-user retrieval-augmented generation (RAG) system f
 - Query endpoint and retrieval pipeline.
 - LLM prompt assembly and answer citation.
 - Any tests or validation harness.
+ - Azure endpoint connectivity verification script.
 
 ## Current Priorities
 1. Backend folder structure and API contract.
@@ -69,3 +71,4 @@ Medi-Vault is a local, single-user retrieval-augmented generation (RAG) system f
 - The placeholder frontend is not yet wired to any backend behavior.
 - Chunking strategy, metadata schema, and source tracking decisions will directly impact retrieval quality and citation accuracy.
 - User requirements may evolve around citation format, document metadata, and query handling.
+ - OCR quality varies significantly for handwritten, blurry, or low-quality medical documents and may impact retrieval accuracy.
